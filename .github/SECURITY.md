@@ -1,56 +1,26 @@
 # Security policy
 
-Hyperion backend operates the off-chain watchers, rail status pollers, keeper workers, and query
-APIs that track cross-chain transfers between Stellar and EVM chains. A defect in this service can
-delay transfers, misreport settlement states, or execute erroneous keeper actions. This page describes
-how to report security issues, our response process, and the boundaries of in-scope systems.
+BallersVault holds sponsors' funds in escrow and stores private records about young players.
+Please report vulnerabilities privately.
 
-## Supported versions
+## Reporting
 
-| Revision               | Supported | Notes                               |
-| ---------------------- | --------- | ----------------------------------- |
-| `main`                 | Yes       | Active development branch.          |
-| Tagged releases        | Not yet   | Pre-release phase.                  |
-| Production deployments | Not yet   | Testnet and local development only. |
+Use GitHub's **private vulnerability reporting** (Security → Report a vulnerability) on the
+affected repository. Do not open a public issue for security problems.
 
-Report vulnerabilities against the latest commit on `main`.
+Include the affected component, the steps to reproduce, and the impact you expect. We aim to
+acknowledge a report within 3 working days.
 
-## Reporting a vulnerability
+## Especially in scope
 
-Use GitHub's private vulnerability reporting:
+- Any way to move escrowed USDC other than to an approved supplier through a fully approved
+  request, or to sponsors as a refund after cancellation.
+- Bypassing independent verification, the dispute window, or the one-address-one-role rule.
+- Exposing a player's private data (identity, birth date, guardian details, documents), above
+  all for players under 18.
+- Authentication bypass (SEP-10 challenge, API tokens, device pairing codes).
 
-**https://github.com/StellarHyperion/stellarhyperion-backend/security/advisories/new**
+## Out of scope
 
-Advisories are confidential between the reporter and the maintainers. They provide a shared workspace
-to collaborate on patches and coordinate disclosure timelines.
-
-Do not submit vulnerability reports through public GitHub issues or forum discussions. If you lack
-access to GitHub security advisories, open a public issue stating only that you have a private security
-finding to report, and request an alternate secure channel.
-
-### What makes a report actionable
-
-A clear reproduction saves time and speeds remediation:
-
-- The specific commit hash under evaluation.
-- The affected subsystem (watcher, poller, keeper, or REST API).
-- Attack preconditions (e.g. requires network access to backend internal port, requires specific chain reorg depth).
-- Demonstrated impact: data manipulation, unhandled state injection, denial of service, or unauthorized resource usage.
-- A reproduction script, curl command, or test case using the existing test harness.
-
-## Scope
-
-### In scope
-
-- Event watcher bypasses or silent event omission during reorgs or RPC disconnections.
-- Injection flaws in hand-crafted SQL queries and schema constraints.
-- Denial of service attacks against Fastify endpoints or rate limit circumvention.
-- Keeper service transaction misconstruction, balance drainage, or unintended state transitions.
-- State corruption in rail attestation or transfer lifecycle tables.
-
-### Out of scope
-
-- Outages or invalid responses from third-party RPC providers (Alchemy, Infura, Soroban RPC).
-- Upstream bugs within Circle Iris or Axelar GMP external APIs.
-- Attacks requiring physical access or root compromise of the host server.
-- Volumetric network denial of service targeting hosting infrastructure.
+Testnet-only denial of service, missing best-practice headers with no demonstrated impact, and
+issues in third-party wallets.

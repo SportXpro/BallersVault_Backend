@@ -1,4 +1,4 @@
-export declare const MIGRATION_CONNECTION_VAR: "HYPERION_MIGRATION_CONNECTION";
+export declare const MIGRATION_CONNECTION_VAR: "BV_MIGRATION_CONNECTION";
 
 export interface MigrationConnection {
   readonly url: string;
