@@ -4,7 +4,7 @@
  *
  * Migrations need DDL rights that neither the public API nor the indexer should hold, so they
  * read `MIGRATION_DATABASE_URL`. Installations that predate the split keep working through
- * `DATABASE_URL`. The read-only `API_DATABASE_URL` is never accepted here.
+ * `DATABASE_URL`. A read-only `API_DATABASE_URL`, if you configure one, is never accepted here.
  *
  * The chosen value travels to node-pg-migrate in a private environment variable named with
  * `--database-url-var`, never on the command line, and is never printed: a refusal names the
@@ -17,7 +17,7 @@ import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const MIGRATION_CONNECTION_VAR = "HYPERION_MIGRATION_CONNECTION";
+export const MIGRATION_CONNECTION_VAR = "BV_MIGRATION_CONNECTION";
 
 /** @param {Readonly<Record<string, string | undefined>>} env */
 export function resolveMigrationConnection(env) {

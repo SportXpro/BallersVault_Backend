@@ -3,22 +3,13 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# Secrets. Only .env.example is ever committed, and it holds placeholders.
+# Secrets. Only .env.example is committed.
 .env
 .env.*
 !.env.example
 
-# Local deployment records copied out of the contracts repo.
-deployments/*.json
-!deployments/testnet.json
-
-# Postgres and Redis data when compose is run with a bind mount.
+# Local uploads and database data.
 .data/
 
 *.log
 .DS_Store
-
-# Working state for whoever picks this up next. Never a deliverable.
-.task-checklist.md
-.vercel
-.env*

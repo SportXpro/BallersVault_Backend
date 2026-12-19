@@ -1,61 +1,31 @@
 name: Bug report
-description: Report an issue in the watchers, pollers, keeper jobs, or REST API.
-title: "bug: "
-labels:
-  - bug
+description: Something does not work as documented.
+labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        If this issue poses a security risk or could lead to unauthorized actions or financial loss,
-        please submit a private report at [GitHub Security Advisories](https://github.com/StellarHyperion/stellarhyperion-backend/security/advisories/new) instead.
-
-  - type: dropdown
-    id: area
-    attributes:
-      label: Subsystem
-      description: Choose the component where the issue occurs.
-      options:
-        - Stellar event watcher (src/chains/stellar)
-        - EVM event watcher (src/chains/evm)
-        - Circle CCTP Iris poller (src/rails/cctp)
-        - Axelar GMP poller (src/rails/axelar)
-        - BullMQ keeper upkeep (src/keeper)
-        - REST API (src/http)
-        - Database schema or migrations (src/db, migrations)
-        - Configuration and runtime supervision (src/config, src/runtime)
-        - Other
-    validations:
-      required: true
-
-  - type: input
-    id: commit
-    attributes:
-      label: Commit revision
-      description: Provide the specific commit hash or release tag.
-      placeholder: "e.g. 3655949"
-    validations:
-      required: true
-
+        Security problems must be reported privately. See SECURITY.md, not this form.
+        Never paste private keys, tokens or a player's personal data here.
   - type: textarea
-    id: description
+    id: what
     attributes:
-      label: Description of the bug
-      description: Explain what happened versus what was expected.
+      label: What happened?
     validations:
       required: true
-
   - type: textarea
-    id: reproduction
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
     attributes:
       label: Steps to reproduce
-      description: Provide clear reproduction steps, test cases, or API queries.
     validations:
       required: true
-
-  - type: textarea
-    id: logs
+  - type: input
+    id: version
     attributes:
-      label: Relevant logs or output
-      description: Include any relevant pino log output or error stack traces.
-      render: shell
+      label: Commit or version
